@@ -1,0 +1,213 @@
+Credits for the Creative Commons Attribution photographs the int8 programs were calibrated on
+==============================================================================
+
+The three int8 programs in arm/npu/ set their activation ranges from the 200
+photographs credited below. None of them ships in this entry. They come from
+Open Images V7 (Google LLC, https://storage.googleapis.com/openimages/web/factsfigures_v7.html);
+each is a Flickr photograph listed under Creative Commons Attribution 2.0
+(https://creativecommons.org/licenses/by/2.0/). The photographs were resized,
+centre-cropped and normalised; only activation ranges were taken from them.
+
+Each line is the Open Images ImageID, the Flickr author and the photograph's
+page.
+
+0034dff0499938b0  J. Albert Bowden II  https://www.flickr.com/photos/jalbertbowdenii/14912979510/
+0089af4458d900a9  Lee Davy  https://www.flickr.com/photos/chingster23/11852554243
+00bde909b1741322  Justin  https://www.flickr.com/photos/justinlindsay/97695893
+0257941ff27efa84  GoToVan  https://www.flickr.com/photos/gotovan/6271943316
+02798d8e708db858  Julián Ortega Martínez  https://www.flickr.com/photos/julianortegam/8858153845
+030769c21f27aaca  Yoshihito ISOMURA  https://www.flickr.com/photos/junkwork/533000912
+062052225b4be9c4  MiGowa  https://www.flickr.com/photos/31265723@N04/8393259606
+0636d2a063b9b5e4  KellyB.  https://www.flickr.com/photos/foreverphoto/597288340
+0643bec7632f63b3  midiman  https://www.flickr.com/photos/midiman/213272085
+07e089a5d2e59fe4  mrgarethm  https://www.flickr.com/photos/mrgarethm/14611396501
+0961821a39c1c5e0  magalibobois  https://www.flickr.com/photos/22857976@N02/5701203088
+09ab66e2ba469e34  Igor Menezes Fotógrafo  https://www.flickr.com/photos/igorrmenezes/13014705913
+09ea9a1da7ee28e3  Anna & Michal  https://www.flickr.com/photos/michalo/8337251731
+0a4594a5e8693f33  johnkell  https://www.flickr.com/photos/johnkell/14776195432
+0c4346d7012dcb82  orionpozo  https://www.flickr.com/photos/orionpozo/3875259456
+0c6caf413775ea49  Pascal  https://www.flickr.com/photos/redeo/4905736290
+0c7f5cfb4bce9843  Jose Camões Silva  https://www.flickr.com/photos/josecamoessilva/6200807937
+0c966634096ce9d5  Deni Williams  https://www.flickr.com/photos/deniwlp84/9630449237
+0de1c853db4fb565  Michelle Kinsey Bruns  https://www.flickr.com/photos/sapphir3blu3/3593086653
+123bcc83d850bd49  Dick Thomas Johnson  https://www.flickr.com/photos/31029865@N06/15059495757
+134ed06af05a3393  Chris Waits  https://www.flickr.com/photos/chriswaits/5715018854
+138b1671ac82b2dc  Roman Boed  https://www.flickr.com/photos/romanboed/8368603754
+143e9b95e96c33b4  Luca Masters  https://www.flickr.com/photos/lkbm/5198953830
+146971e1d0877612  Mary St George  https://www.flickr.com/photos/mary_on_flickr/6801606484
+148682cd1b2aa3c7  Celeste Lindell  https://www.flickr.com/photos/averagejane/7624333380
+14b8473871c10d87  InExtremiss  https://www.flickr.com/photos/inextremiss/5039760146/
+152a3e30eb246aaa  Melissa Ingram  https://www.flickr.com/photos/socialbutterflyjewellery/10417515285
+17ea2285ef7481d6  Theresa Power  https://www.flickr.com/photos/theresapower1983/6612700477
+1a5b8619cd687785  Col Ford and Natasha de Vere  https://www.flickr.com/photos/col_and_tasha/5700662075
+1b5c2f3af53904a2  Keith Marshall  https://www.flickr.com/photos/keithmarshall/7040123649
+1b67fe02ded9be47  Honza Soukup  https://www.flickr.com/photos/honzasoukup/3096766873
+1bbdb4ea33cf2d64  Carlos Varela  https://www.flickr.com/photos/c32/9224685653
+1c6c872858605973  Wendy Cutler  https://www.flickr.com/photos/wlcutler/9003110691
+1d1da4acf6f1bda3  Vesna Middelkoop  https://www.flickr.com/photos/photodocumentary/19847209638
+1d207e571441dbbf  Naoharu  https://www.flickr.com/photos/s_naoharu/3825847241
+1dfe26f8ad75208a  Khosrow Ebrahimpour  https://www.flickr.com/photos/xosrow/4917506245
+1e1cedcceafc50dc  Michael Pollak  https://www.flickr.com/photos/michaelpollak/3714866212
+1f3f179948da31ff  Paul Wilkinson  https://www.flickr.com/photos/eepaul/8326106948
+2124d4c554e4fffd  Patrick Doheny  https://www.flickr.com/photos/14132971@N05/1473098348
+22bfb3a379fa8f3e  Ley  https://www.flickr.com/photos/13514463@N06/14503851456
+2409fcd3d3ec4ab8  Wes Carr  https://www.flickr.com/photos/pencils/5528859961
+24a4119ca88f4676  Scott Loarie  https://www.flickr.com/photos/55368994@N06/7384228582
+256934ae4e687c9e  Walter Lim  https://www.flickr.com/photos/coolinsights/6826576311
+2706d9e7037ea9c9  Alex Goodey  https://www.flickr.com/photos/33734199@N00/3436032538
+2725abb3e422e88b  sharkhats  https://www.flickr.com/photos/sharkhats/3994863696
+2822ee0e1e80d2f3  Phil Roeder  https://www.flickr.com/photos/tabor-roeder/6159663029
+28ac8ff72c38b5e7  Daniel  H.  https://www.flickr.com/photos/hueneborg/451158430
+28ceeb0f222dc5a0  sthcrft  https://www.flickr.com/photos/51771654@N03/5267313264
+292e3d6a9f7110c8  Mike Schinkel  https://www.flickr.com/photos/mikeschinkel/450377617
+299bed41cc6b45a1  Nicolás Boullosa  https://www.flickr.com/photos/faircompanies/5940266989
+3a0cfe598b62d681  heartbeaz  https://www.flickr.com/photos/martl/2733748050
+3a2e566fd1af753e  Rob Walker  https://www.flickr.com/photos/artwork_rebel/2467780334
+3a8a7f9534203f57  Jennifer  https://www.flickr.com/photos/gildenjen/15652971655
+3a9c541e164e9730  Hugo Hernandez Quezada  https://www.flickr.com/photos/el_hugo/20153643415
+3b8c94b6db83a492  Adam W.  https://www.flickr.com/photos/mrclark/15510961295
+3cb012aaca977da3  Robert & Pat Rogers  https://www.flickr.com/photos/kasilof/13175448355
+3d381656caaa1c02  The Brandery  https://www.flickr.com/photos/thebrandery/5904893372
+3d63ff2cab007680  Karoly Lorentey  https://www.flickr.com/photos/lorentey/22194663
+3efeced351f6ff2f  Kim Carpenter  https://www.flickr.com/photos/kim_carpenter_nj/15106393271
+3f66683712ab3910  Angela Glass  https://www.flickr.com/photos/spunkygidget/16526501966
+4079f99c7a2ee3a3  jo.sau  https://www.flickr.com/photos/johnas/7599967992
+41c8e57554a24e52  Spencer Wright  https://www.flickr.com/photos/spencer77/6111807345
+42908b25fb15878b  Tory  https://www.flickr.com/photos/torybrown/3413774934
+45565e34d02de8ff  Ryan Afflerbaugh  https://www.flickr.com/photos/ryans_page/1480376245
+4757ae4808f58fa5  Katie Abrams  https://www.flickr.com/photos/kchodil/4099933773
+47604147736cdf64  William Garrett  https://www.flickr.com/photos/billgarrett-newagecrap/2155160261/
+47e1977248ccb486  Lexe-I  https://www.flickr.com/photos/35243930@N08/6279898118
+4b55c6d975285fb8  Jose Luis Cernadas Iglesias  https://www.flickr.com/photos/jlcernadas/13406262024
+4be176446abaf7a3  Guillaume  https://www.flickr.com/photos/guiguibu91/3851904452
+4cc3a314145e0fde  CHeitz  https://www.flickr.com/photos/coreyheitzmd/15403200052
+4e9046d9f0099374  Enokson  https://www.flickr.com/photos/vblibrary/5229459486
+4ee258d7c494e029  Jim Perry  https://www.flickr.com/photos/jimhperry/9051704119
+4f2586567f582e46  Calum Cape  https://www.flickr.com/photos/64836907@N02/14498625834
+4fecf5e2782aeb62  Anthony Majanlahti  https://www.flickr.com/photos/antmoose/27394229
+5042464bc3f7fb03  Brian  Moloney  https://www.flickr.com/photos/crown_molding/10578959203/
+50cf2dd9b1dcf984  Gusjer  https://www.flickr.com/photos/gusjer/2632194398
+53cae0a52d928bf7  Ed Webster  https://www.flickr.com/photos/ed_webster/16387327902
+5495b9717f7ccd00  Comcast Washington State  https://www.flickr.com/photos/77474698@N07/18687822530
+54ec2d8e197c2950  Takashi .M  https://www.flickr.com/photos/93277085@N08/13792664263
+56f186cea7554f90  Fermented Thoughts  https://www.flickr.com/photos/fermentedthoughts/2869116194
+5a48f4582f121f30  đây chỉ là cái kho chứa hình  https://www.flickr.com/photos/20401442@N08/13690425554
+5ab48e3f75efef57  Ashiful Haque  https://www.flickr.com/photos/niloy/278332137
+5b19199066538d27  Romtomtom  https://www.flickr.com/photos/romtomtom/3121505434
+5c637eb396276de5  K.G.23  https://www.flickr.com/photos/kg-23/3633832151
+5e072bbafd1d3c64  Nicolai Bangsgaard  https://www.flickr.com/photos/martinamor/327025832
+5fa89d8bbff02da2  Sherry Venegas  https://www.flickr.com/photos/paperfacets/3232626508
+61202e50e1a678ab  Jeremy Huggins  https://www.flickr.com/photos/jezhug/8150033797
+6313ae7032c2260f  Martin aka Maha  https://www.flickr.com/photos/maha-online/3589935617
+63de1fae98ed372c  wishvam  https://www.flickr.com/photos/wishvam/9322104498
+640056b890e12f7d  Nigeta Yuya  https://www.flickr.com/photos/nigeta/8345545896
+65294e7c63377b3e  Melanie Lazarow  https://www.flickr.com/photos/mlazarow/16762857139
+682d46ad3186465d  Clemens v. Vogelsang  https://www.flickr.com/photos/vauvau/11774857345
+6eaa0188a5376116  Frontier Culture Museum  https://www.flickr.com/photos/fcmv/16649468017
+6f3f9fb7c4eb7476  Global X  https://www.flickr.com/photos/globalx/60220130
+70f069581dc46f69  Syuzo Tsushima  https://www.flickr.com/photos/tsushima2011/6172003023
+71361993cec06876  Stephen Colebourne  https://www.flickr.com/photos/jodastephen/6772961796
+726ab45d115b4f8e  BBT609  https://www.flickr.com/photos/bbt609/14992022034
+735103d5463f6368  狐☯忠 ❂ Fidelis  https://www.flickr.com/photos/vulpesfidelis/7766837512
+762d682106de128b  Ching  https://www.flickr.com/photos/36302473@N03/14679404902
+782aeec11c1ae673  Gem  https://www.flickr.com/photos/killsurfcity/2976362214
+785772f803cca03b  Hikosaemon  https://www.flickr.com/photos/hikosaemon/7843761090
+7a22d5624f4f07fa  Vic Mornington  https://www.flickr.com/photos/victor1st/16601874730
+7ac63f2fa873f953  Julius Cruickshank  https://www.flickr.com/photos/julio_/2686382955
+7bea0679e66934f5  Ryosuke Yagi  https://www.flickr.com/photos/compose-r/9762743343
+7e7e25eac6d31da7  Jenny Poole  https://www.flickr.com/photos/jenniferpoole/3940634834
+7ef819780f78661b  Kim Eriksson  https://www.flickr.com/photos/kimeriksson/2834687652
+7f04f3693be1b425  Mixy Lorenzo  https://www.flickr.com/photos/ladymixy-uk/14476077384
+82e72a2581d7ac83  Dai Fujihara  https://www.flickr.com/photos/49942291@N06/6246607038
+84f0e8a932c69d35  Michael Mooney  https://www.flickr.com/photos/kungpaochicken/312280326
+859a14273f2e1e73  christina rutz  https://www.flickr.com/photos/paparutzi/20575947360
+85e415c005394322  Yasser Alghofily  https://www.flickr.com/photos/4yas/6205645618
+879eb45fb26d95df  Gabriel Flores Romero  https://www.flickr.com/photos/gabofr/5831416234
+87df4ffd7d01308a  tsayrate  https://www.flickr.com/photos/35535885@N03/5258536665
+881d0f274dbfcada  MicahPiosDad  https://www.flickr.com/photos/14021038@N00/164533238
+882d6df5ed142a5a  Donna Schaap  https://www.flickr.com/photos/donna_nadia/7158805248
+8ab6bc993d78c1b9  Susan Sermoneta  https://www.flickr.com/photos/en321/1345659875
+8b3cef4b550a2257  ewan traveler  https://www.flickr.com/photos/ewan_traveler/4148208408
+8c3df76266abc65a  rp72  https://www.flickr.com/photos/rp72/8066726734/
+8d237d231a774170  FEDERICO JORDÁ  https://www.flickr.com/photos/51470606@N05/4920001177
+8e850cd12a96d0b4  ThreeHeadedMonkey  https://www.flickr.com/photos/threeheadedmonkey/3856171871
+9022d41b350f5a6c  Jelly Modern Doughnuts  https://www.flickr.com/photos/127082525@N06/15490982750/
+9055f4216958927a  Shogo.M  https://www.flickr.com/photos/25371883@N06/8832790104
+90e6a911cfe2b138  globochem3x1minus1  https://www.flickr.com/photos/globochem/6513592453
+9334a3d2a47c32bd  claireonline  https://www.flickr.com/photos/clairable_view/8606010558
+96800a517674d1ce  David Hall  https://www.flickr.com/photos/moonhouse/3369178134
+985782f53e97cef1  José Moutinho  https://www.flickr.com/photos/jamoutinho/8401078563
+9a155cb7a009ad5e  velkr0  https://www.flickr.com/photos/velkr0/7784381832
+9b5852aacb4e5780  Kansas City District U.S. Army Corps of Engineers  https://www.flickr.com/photos/usace-kcd/6720884037
+9c9aa4e8a3fcede0  Rafael Martins  https://www.flickr.com/photos/rafael_rente/247775257
+9e019fd3f390d3d0  John Fielding  https://www.flickr.com/photos/john_fielding/17547160506
+9e09d4da95ae1a6c  marc falardeau  https://www.flickr.com/photos/49889874@N05/7839481298
+a1c27783b7cacf9a  Beckie  https://www.flickr.com/photos/50066720@N03/5501937387
+a1f9dfeb16f63dc8  UNC - CFC - USFK  https://www.flickr.com/photos/unc-cfc-usfk/5225800431
+a26fd78a6f540521  Bojangle Beads  https://www.flickr.com/photos/67698555@N02/6162928302
+a353ffdf44dc6e9f  USASOC News Service  https://www.flickr.com/photos/usasoc/8652184816
+a3684a52cef7a6d6  Soil Science  https://www.flickr.com/photos/soilscience/5094159431
+a5f6e9dbd651c72b  Nancy Sims  https://www.flickr.com/photos/pugno_muliebriter/4357759527
+a7e50d33fd8e0c6d  RiKx...  https://www.flickr.com/photos/rikx_nu/5135966847
+ab22d5ff970dcaf4  Ron Diggity  https://www.flickr.com/photos/taste-buzz/1873967168
+aba4fb8f08ed102f  makeshiftlove  https://www.flickr.com/photos/eleasa/90794989/
+ac6e98cc7e869c0b  pululante  https://www.flickr.com/photos/pululante/2085312164
+aedbda53014f2984  K M  https://www.flickr.com/photos/131880272@N06/19816374704
+af523887952ae65e  T A  https://www.flickr.com/photos/34780768@N06/16132859609
+b02420ba2ba2c3cc  artethgray  https://www.flickr.com/photos/36397453@N00/4153216253
+b29b735c312a16a6  Dirk Haun  https://www.flickr.com/photos/dhaun/15554779858
+b3052f8e0c1b236a  Jaysin Trevino  https://www.flickr.com/photos/orijinal/6502975555
+b3eff31e625f0ac3  John Robinson  https://www.flickr.com/photos/robbophotos/6205359488
+b4133e0913fddc7e  Martijn.Munneke  https://www.flickr.com/photos/martijnmunneke/4200065692
+b455c8899ee2e1cf  Amici con la coda  https://www.flickr.com/photos/amici-con-la-coda/18774606968
+b903b523b2a74700  David Howard  https://www.flickr.com/photos/satguru/5519035822
+bb428c3503b5581e  Jakob Montrasio  https://www.flickr.com/photos/yakobusan/3986658544
+bebc3606f8277591  kimubert  https://www.flickr.com/photos/treevillage/15191127773
+bf0771951ceef027  Raul Jimenez  https://www.flickr.com/photos/25430285@N08/15116241062
+bf0ddb6d3fbf9426  Booker Smith  https://www.flickr.com/photos/missoulapubliclibrary/543251411
+bf549fb5bf043ac7  Keen Report  https://www.flickr.com/photos/132720526@N05/18075169004
+bfb247665edb7731  mari.francille  https://www.flickr.com/photos/francille/5580876843/
+bfbc9e8af9804e8f  Bytemarks  https://www.flickr.com/photos/bytemarks/37936669
+c01564a2511f6dc6  TheCulinaryGeek  https://www.flickr.com/photos/preppybyday/3690304553
+c28c794314a7cccf  Irene2005  https://www.flickr.com/photos/irene2005/244952080
+c38a416f7595d2e3  Martin Hansen  https://www.flickr.com/photos/mahanson/3365256658
+c56cb9d5f94b832d  Andreia Reis  https://www.flickr.com/photos/asreis/4245863425
+c75d2219b147c776  dodongflores  https://www.flickr.com/photos/dodongflores/397399540
+c93f39b8152765b8  Samuel Z.  https://www.flickr.com/photos/zdepth/8217550531
+cab7c0ebe5d48b37  Nick Webb  https://www.flickr.com/photos/nickwebb/8241184224
+cb87b770891f89e8  Vincent Brown  https://www.flickr.com/photos/vintuitive/6781663158
+d0966f1b2975f8c9  Boemski  https://www.flickr.com/photos/ggvic/2426164508
+d23a30d61ffeb479  Brock Roseberry  https://www.flickr.com/photos/syntheticaperture/2082987771
+d23f5dead973de04  Clemens Vasters  https://www.flickr.com/photos/clemensv/17298870100
+d38664ba48414dff  Matt Grover  https://www.flickr.com/photos/mattgrover/4332613781
+d498416eca159f54  Black Zero  https://www.flickr.com/photos/zillay/5785560826
+d7f8531530fb9555  Larry Quinn  https://www.flickr.com/photos/lry/512403045
+d85c47fe8d5dfd03  Rude Mortensen  https://www.flickr.com/photos/rudeworks/8524733530
+d86d7e4226f4eac4  jmt-29  https://www.flickr.com/photos/jmt-29/2480441247
+d8eb6772be2ce8df  Jamiecat *  https://www.flickr.com/photos/jamiecat/3787922489
+d9bba9c820b9fd28  Jayanta Debnath  https://www.flickr.com/photos/jkdsphotography/3223453506
+da0d2bd40108275d  Wheeler Cowperthwaite  https://www.flickr.com/photos/wcowperthwaite/5804640915
+e1f63d27011107f5  Tanya Chartrand  https://www.flickr.com/photos/christmasdragonflyphotography/10748497744/
+e5d0ff9b02bf74de  diastème (Sarah Giboni)  https://www.flickr.com/photos/sahlameche/15439825817
+e68bf7a071c2085d  Brian Eager  https://www.flickr.com/photos/brian395/22199535585
+e6ff7c4d9eab6827  Hotel Gastronomico Casa Rosalia  https://www.flickr.com/photos/hotelcasarosalia/6163287358
+e7cacb28cb6528a4  RonAlmog  https://www.flickr.com/photos/ronalmog/232033903
+ea52a10e0973d92a  Joao Alves  https://www.flickr.com/photos/joaoa/7557271262
+eb585c92eff4cbba  Lisa  Emms  https://www.flickr.com/photos/lisaemms/14283625466
+ec6e195122677ecb  RubyDW  https://www.flickr.com/photos/57811430@N08/12337182765
+eca1462eea407cf3  阿虔 鄭  https://www.flickr.com/photos/38600185@N07/4319843204
+ed7cd2fd3bfb328c  Caitlin Regan  https://www.flickr.com/photos/caitlinator/7133107383
+ede365d17326794e  sean hobson  https://www.flickr.com/photos/seanhobson/5192231348
+ee41d0a0046d9f76  Billie Greenwood  https://www.flickr.com/photos/borderexplorer/15510687519
+ef49348d2350e495  Tripp  https://www.flickr.com/photos/trippchicago/2189862678
+f078894a495d6697  IntangibleArts  https://www.flickr.com/photos/intangible/14783196107
+f08d1a55c0aaed5f  Hsu Hong Lin  https://www.flickr.com/photos/hsuhong/9729822806
+f11ffbad9ecb2d57  Aitor Escauriaza  https://www.flickr.com/photos/rotia/3482126663
+f270e353122d8487  Nicholas A. Tonelli  https://www.flickr.com/photos/nicholas_t/8606366105
+f5be11ae1bc235dc  Julie anne Johnson  https://www.flickr.com/photos/pyride/13520940615
+f646943feb8dbc54  Kullez  https://www.flickr.com/photos/kullez/6145184908
+f6619afc4cf73320  daameriva  https://www.flickr.com/photos/daameriva/2228224537
+f6a4cba8aafa578c  Peg Syverson  https://www.flickr.com/photos/syverson/515956252
+f6b084af96a75cc7  hestophanes  https://www.flickr.com/photos/hestophanes/2956380414
+f8512ea0c0b58a7c  PortoBay Hotels & Resorts  https://www.flickr.com/photos/portobaytrade/6862515626
+fe4dbc499ca34349  DiscoverDuPage  https://www.flickr.com/photos/discoverdupage/2760809806
