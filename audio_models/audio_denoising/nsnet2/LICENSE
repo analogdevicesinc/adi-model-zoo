@@ -1,0 +1,74 @@
+MIT License
+
+Copyright (c) 2020 Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Training data and bundled samples
+---------------------------------
+
+The MIT grant above covers the code, the build files, the documentation and the
+weights in weights/nsnet2.pt and the programs built from them in arm/. The
+architecture follows Microsoft's MIT-licensed NSNet2 baseline from the DNS
+Challenge repository; the weights were trained for this entry and are not
+Microsoft's.
+
+The weights were trained on audio under the licences below. Every source permits
+commercial use; the Creative Commons Attribution sources are credited here and,
+item by item, in NOTICE.
+
+- LibriSpeech train-clean-100 (V. Panayotov, G. Chen, D. Povey, S. Khudanpur,
+  "LibriSpeech: an ASR corpus based on public domain audio books", ICASSP 2015,
+  https://www.openslr.org/12), Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/). Also the int8 calibration
+  speech.
+- VCTK Corpus 0.92 mic1, every speaker except p232 and p257 (J. Yamagishi,
+  C. Veaux, K. MacDonald, Centre for Speech Technology Research, University of
+  Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443), Creative Commons
+  Attribution 4.0 International.
+- FSD50K (https://zenodo.org/records/4060432): only the clips whose own licence
+  is CC0 1.0 or Creative Commons Attribution (3.0 or 4.0). Also the int8
+  calibration noise. The Freesound users and sound ids of every CC BY clip used
+  are listed in NOTICE.
+- MUSAN (D. Snyder, G. Chen, D. Povey, https://www.openslr.org/17): the
+  public-domain noise/free-sound recordings and the noise/sound-bible recordings
+  licensed CC BY 3.0 or public domain. The SoundBible recordists are credited in
+  NOTICE.
+- Speech Commands v2 background noise (P. Warden, "Speech Commands: A Dataset for
+  Limited-Vocabulary Speech Recognition", arXiv:1804.03209), Creative Commons
+  Attribution 4.0 International.
+- RIRS_NOISES simulated room impulse responses (T. Ko, V. Peddinti, D. Povey,
+  M. L. Seltzer, S. Khudanpur, ICASSP 2017, https://www.openslr.org/28), Apache
+  License 2.0.
+
+Bundled samples in input/:
+
+- noisy_cafe.wav, noisy_traffic.wav and noisy_keyboard.wav carry the first 4.0 s
+  of LibriSpeech test-clean utterance 1089-134686-0000, Creative Commons
+  Attribution 4.0 International, mixed with Freesound sounds 50915 and 50920 by
+  RutgerMuller and 250390 by Psykophobia, distributed in FSD50K and dedicated to
+  the public domain under CC0 1.0
+  (https://creativecommons.org/publicdomain/zero/1.0/).
+- noisy_16k.wav is synthesised by input/generate_input.py and carries no
+  third-party material.
+
+-------------------------------------------------------------------------------
+The C sources in arm/audio_pipelines/ are licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as each file's
+SPDX header states, not under the licence above.
