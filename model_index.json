@@ -1,7 +1,7 @@
 {
   "$schema": "./models.schema.json",
-  "version": "1.0.0",
-  "lastUpdated": "2026-08-11",
+  "version": "1.1.0",
+  "lastUpdated": "2026-12-16",
   "models": [
     {
       "uniqueId": "bb653b9c-5af1-4e6f-976e-8dec1ded903d",
@@ -1217,6 +1217,1178 @@
       },
       "createdAt": "2026-08-11T00:00:00Z",
       "updatedAt": "2026-08-11T00:00:00Z"
+    },
+    {
+      "uniqueId": "328174a1-943f-5dab-83ab-01e1c019e47e",
+      "name": "NSNet2",
+      "catalogEntry": "audio/nsnet2",
+      "description": "Two 400-unit GRUs read each frame's 257-bin STFT magnitude and predict a per-bin mask that is applied to the noisy spectrum.",
+      "task": "Denoiser",
+      "taskType": "Audio",
+      "framework": "tensorflow",
+      "sourceFramework": "pytorch",
+      "license": "MIT",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 185,
+          "source": "frames drawn from the four noisy clips in the adi-model-zoo release (cafe, traffic, keyboard, synthetic). Only the cafe clip is kept in input/ here",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "audio_models/audio_denoising/nsnet2/data/model/nsnet2_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 2576.023
+          },
+          "sizeInBytes": {
+            "int8": 2637848
+          },
+          "programSha256": {
+            "int8": "99c483f98a244f9d59c7c71c332faa9ef218767d721c1612088b7056fe6bb95e"
+          },
+          "sample_binary": {
+            "int8": "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe_in0.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "audio_models/audio_denoising/nsnet2/data/model/nsnet2_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 2576.023
+          },
+          "sizeInBytes": {
+            "int8": 2637848
+          },
+          "programSha256": {
+            "int8": "99c483f98a244f9d59c7c71c332faa9ef218767d721c1612088b7056fe6bb95e"
+          },
+          "sample_binary": {
+            "int8": "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe_in0.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 257)",
+          "dtype": "int8",
+          "scale": 0.19342024624347687,
+          "zeroPoint": -128,
+          "description": "257 STFT magnitudes of one 32 ms frame of 16 kHz mono audio"
+        },
+        {
+          "name": "serving_default_args_1",
+          "shape": "(1, 400)",
+          "dtype": "int8",
+          "scale": 0.007839307188987732,
+          "zeroPoint": 0,
+          "description": "first GRU hidden state, 400 values, carried in from the previous hop"
+        },
+        {
+          "name": "serving_default_args_2",
+          "shape": "(1, 400)",
+          "dtype": "int8",
+          "scale": 0.007839307188987732,
+          "zeroPoint": 0,
+          "description": "second GRU hidden state, 400 values, carried in from the previous hop"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 257)",
+          "dtype": "int8",
+          "scale": 0.00390625,
+          "zeroPoint": -128,
+          "description": "per-bin suppression mask in [0, 1] to multiply into the noisy spectrum"
+        },
+        {
+          "name": "serving_default_output_1_output",
+          "shape": "(1, 400)",
+          "dtype": "int8",
+          "scale": 0.007839308120310307,
+          "zeroPoint": 0,
+          "description": "first GRU hidden state after this frame, to feed back on the next hop"
+        },
+        {
+          "name": "serving_default_output_2_output",
+          "shape": "(1, 400)",
+          "dtype": "int8",
+          "scale": 0.007839308120310307,
+          "zeroPoint": 0,
+          "description": "second GRU hidden state after this frame, to feed back on the next hop"
+        }
+      ],
+      "accuracy": {
+        "dataset": "VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)",
+        "metrics": [
+          {
+            "name": "SI-SDR improvement",
+            "value": 8.1281,
+            "unit": "dB",
+            "measuredOn": "fp32",
+            "dataset": "VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)"
+          },
+          {
+            "name": "PESQ-wb",
+            "value": 2.4691,
+            "measuredOn": "fp32",
+            "dataset": "VCTK speakers p232 and p257 under FSD50K noise at 2.5 to 17.5 dB SNR (VBD-style test)"
+          }
+        ]
+      },
+      "caveats": [
+        "The TFLite signature is (magnitude, h1, h2) -> (mask, h1, h2), three tensors each way. The entry's ExecuTorch program packs the same values into one (1, 1057) tensor each way, so a TFLM application cannot reuse that program's calling convention. Separate tensors are required in int8: CONCATENATION needs one shared scale, and a mask on [0, 1] and states on about plus or minus 1 cannot share one without losing mask precision.",
+        "Stateful. Both GRU states cross the call boundary every 10 ms hop, so the caller owns them and a single-call check says nothing about a clip.",
+        "sample_binary is the first input only, one spectrum frame. The two state inputs have zero point 0, so all-zero state tensors are the reset state; the samples list gives all three tensors for each clip.",
+        "Of the seven, this is the one whose output quality is least established. Stepping whole clips, the energy-weighted gain tracks fp32 to within 1 to 3 percent while per-bin mask error reaches 0.165 mean absolute on three of the four original clips. STOI and SI-SDR, the entry's own metrics, have not been run on this build.",
+        "Calibrated on 185 windows drawn from frames of the four noisy clips in the adi-model-zoo release, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it. Only the cafe clip is kept in input/ here.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "upstream": {
+        "source": "https://github.com/microsoft/DNS-Challenge",
+        "paper": "https://arxiv.org/abs/2008.06412"
+      },
+      "samples": [
+        {
+          "filename": "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe.wav",
+          "label": "Speech over crowd chatter",
+          "default": true,
+          "inputBinaries": [
+            "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe_in0.bin",
+            "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe_in1.bin",
+            "audio_models/audio_denoising/nsnet2/data/input/noisy_cafe_in2.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "7a6b8b75-897a-51e6-b0ac-312790fb959c",
+      "name": "Speech-Intent-Micro",
+      "catalogEntry": "audio/speech-intent-micro",
+      "description": "A small 2D CNN reads 13-coefficient MFCCs over a 1.6 s window and fills action, object and location slots in one pass.",
+      "task": "Speech Intent",
+      "taskType": "Audio",
+      "framework": "tensorflow",
+      "sourceFramework": "pytorch",
+      "license": "Apache-2.0",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 4,
+          "source": "the four bundled windows in input/",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "audio_models/speech_intent/speech_intent_micro/data/model/speech-intent-micro_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 22.633
+          },
+          "sizeInBytes": {
+            "int8": 23176
+          },
+          "programSha256": {
+            "int8": "e8582310c6e0cb58233a889d53856c3d75107a35f8d7ebf1242a2eab3dde2409"
+          },
+          "sample_binary": {
+            "int8": "audio_models/speech_intent/speech_intent_micro/data/input/command.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "audio_models/speech_intent/speech_intent_micro/data/model/speech-intent-micro_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 22.633
+          },
+          "sizeInBytes": {
+            "int8": 23176
+          },
+          "programSha256": {
+            "int8": "e8582310c6e0cb58233a889d53856c3d75107a35f8d7ebf1242a2eab3dde2409"
+          },
+          "sample_binary": {
+            "int8": "audio_models/speech_intent/speech_intent_micro/data/input/command.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 13, 50, 1)",
+          "dtype": "int8",
+          "scale": 0.6059921383857727,
+          "zeroPoint": 46,
+          "description": "13 MFCCs over 50 frames of one 1.6 s window of 16 kHz mono audio, channels-last"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 4)",
+          "dtype": "int8",
+          "scale": 0.14612112939357758,
+          "zeroPoint": -45,
+          "description": "action logits over on, off, up, down"
+        },
+        {
+          "name": "serving_default_output_1_output",
+          "shape": "(1, 5)",
+          "dtype": "int8",
+          "scale": 0.08433432132005692,
+          "zeroPoint": -8,
+          "description": "object logits over bed, bird, cat, dog, house"
+        },
+        {
+          "name": "serving_default_output_2_output",
+          "shape": "(1, 4)",
+          "dtype": "int8",
+          "scale": 0.11409413814544678,
+          "zeroPoint": -29,
+          "description": "location logits over left, right, forward, backward"
+        }
+      ],
+      "accuracy": {
+        "dataset": "600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience",
+        "metrics": [
+          {
+            "name": "Action accuracy",
+            "value": 0.79,
+            "measuredOn": "fp32",
+            "dataset": "600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience"
+          },
+          {
+            "name": "Exact-triple accuracy",
+            "value": 0.6183,
+            "measuredOn": "fp32",
+            "dataset": "600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience"
+          },
+          {
+            "name": "Exact-triple accuracy",
+            "value": 0.615,
+            "measuredOn": "arm/npu/speech-intent-micro_ethosu85.pte",
+            "dataset": "600 commands from Speech Commands v2 testing-list talkers over FSD50K CC0 and CC BY ambience"
+          }
+        ]
+      },
+      "caveats": [
+        "Calibrated on the four windows the entry bundles, which is thin for post-training quantization and shows in the logit error.",
+        "The three heads are closed sets with no reject class, so a window holding no command still fills all three slots. The entry's speech-presence gate is what rejects those windows, and it is not part of this graph.",
+        "Calibrated on 4 windows drawn from the four bundled windows in input/, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "upstream": {
+        "source": "https://github.com/AIWintermuteAI/Speech-to-Intent-Micro"
+      },
+      "samples": [
+        {
+          "filename": "audio_models/speech_intent/speech_intent_micro/data/input/command.wav",
+          "label": "Spoken command 'up bird left'",
+          "default": true,
+          "inputBinaries": [
+            "audio_models/speech_intent/speech_intent_micro/data/input/command.bin"
+          ]
+        },
+        {
+          "filename": "audio_models/speech_intent/speech_intent_micro/data/input/non_command_speech.wav",
+          "label": "Speech with no command in it",
+          "default": false,
+          "inputBinaries": [
+            "audio_models/speech_intent/speech_intent_micro/data/input/non_command_speech.bin"
+          ]
+        },
+        {
+          "filename": "audio_models/speech_intent/speech_intent_micro/data/input/non_command_music.wav",
+          "label": "Music (no speech)",
+          "default": false,
+          "inputBinaries": [
+            "audio_models/speech_intent/speech_intent_micro/data/input/non_command_music.bin"
+          ]
+        },
+        {
+          "filename": "audio_models/speech_intent/speech_intent_micro/data/input/command_hard.wav",
+          "label": "'down dog forward', action misread",
+          "default": false,
+          "inputBinaries": [
+            "audio_models/speech_intent/speech_intent_micro/data/input/command_hard.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "9cbf51cb-fe0c-581d-9d0b-e372d26b1336",
+      "name": "Quadruped RL Policy",
+      "catalogEntry": "robotics/quadruped-rl-policy",
+      "description": "The deterministic actor of a PPO agent, a 112-64-64-8 MLP, maps one observation to eight joint torques; the agent's observation normalizer is not included.",
+      "task": "Locomotion Policy",
+      "taskType": "Robotics",
+      "framework": "tensorflow",
+      "sourceFramework": "onnx",
+      "license": "MIT",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 64,
+          "source": "the bundled observation steps in input/",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "robotics_models/locomotion_policy/quadruped_rl_policy/data/model/quadruped-rl-policy_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 17.734
+          },
+          "sizeInBytes": {
+            "int8": 18160
+          },
+          "programSha256": {
+            "int8": "e7187dd793306e533c0ddc0287d598f836cfff4125d9869c645422c449914f6a"
+          },
+          "sample_binary": {
+            "int8": "robotics_models/locomotion_policy/quadruped_rl_policy/data/input/obs_step0000.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "robotics_models/locomotion_policy/quadruped_rl_policy/data/model/quadruped-rl-policy_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 17.734
+          },
+          "sizeInBytes": {
+            "int8": 18160
+          },
+          "programSha256": {
+            "int8": "e7187dd793306e533c0ddc0287d598f836cfff4125d9869c645422c449914f6a"
+          },
+          "sample_binary": {
+            "int8": "robotics_models/locomotion_policy/quadruped_rl_policy/data/input/obs_step0000.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 112)",
+          "dtype": "int8",
+          "scale": 0.04346555098891258,
+          "zeroPoint": -11,
+          "description": "one raw MuJoCo Ant observation, 112 values"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 8)",
+          "dtype": "int8",
+          "scale": 0.011784682050347328,
+          "zeroPoint": 3,
+          "description": "eight joint torque commands, hip and ankle per leg, on [-1, 1] after clipping"
+        }
+      ],
+      "accuracy": {
+        "dataset": "both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands",
+        "metrics": [
+          {
+            "name": "Direction agreement with fp32",
+            "value": 0.998,
+            "measuredOn": "weights/quadruped-rl-policy_int8.onnx",
+            "dataset": "both bundled MuJoCo Ant rollouts, 128 steps of 8 joint commands"
+          }
+        ]
+      },
+      "caveats": [
+        "The agent's VecNormalize observation scaling is not in the graph. The upstream policy was trained behind it, so a caller feeding raw observations is off-distribution.",
+        "Calibrated on 64 windows drawn from the bundled observation steps in input/, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "upstream": {
+        "source": "https://github.com/DLR-RM/rl-trained-agents"
+      },
+      "samples": [
+        {
+          "filename": "robotics_models/locomotion_policy/quadruped_rl_policy/data/input/observations.npy",
+          "label": "Closed-loop rollout after warm-up",
+          "default": true,
+          "inputBinaries": []
+        },
+        {
+          "filename": "robotics_models/locomotion_policy/quadruped_rl_policy/data/input/observations_startup.npy",
+          "label": "Closed-loop rollout from reset",
+          "default": false,
+          "inputBinaries": []
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "8b3924b1-cb10-51cd-bfba-19f4bf44ae6e",
+      "name": "PrNet",
+      "catalogEntry": "sensor/prnet",
+      "description": "A small MLP reads six features per tracked satellite and regresses that satellite's pseudorange bias in metres.",
+      "task": "GNSS Correction",
+      "taskType": "Time-series",
+      "framework": "tensorflow",
+      "sourceFramework": "onnx",
+      "license": "Apache-2.0",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 4,
+          "source": "the bundled GNSS epochs in input/",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "sensor_models/gnss_correction/prnet/data/model/prnet_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 46.883
+          },
+          "sizeInBytes": {
+            "int8": 48008
+          },
+          "programSha256": {
+            "int8": "1c4ee8c7a63b2ff7cab78ed511e991eeaf2b6334108c9b4965a7a16532463beb"
+          },
+          "sample_binary": {
+            "int8": "sensor_models/gnss_correction/prnet/data/input/gnss_epoch.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "sensor_models/gnss_correction/prnet/data/model/prnet_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 46.883
+          },
+          "sizeInBytes": {
+            "int8": 48008
+          },
+          "programSha256": {
+            "int8": "1c4ee8c7a63b2ff7cab78ed511e991eeaf2b6334108c9b4965a7a16532463beb"
+          },
+          "sample_binary": {
+            "int8": "sensor_models/gnss_correction/prnet/data/input/gnss_epoch.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 64, 6)",
+          "dtype": "int8",
+          "scale": 6.799091339111328,
+          "zeroPoint": 3,
+          "description": "one row per tracked satellite of six raw features, zero-padded to 64 rows; the per-feature normalisation is folded into the first layer"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 64, 1)",
+          "dtype": "int8",
+          "scale": 0.03510984778404236,
+          "zeroPoint": -85,
+          "description": "pseudorange bias per satellite row in metres, to subtract before the position solver; padding rows are ignored"
+        }
+      ],
+      "accuracy": {
+        "dataset": "bundled synthetic epochs from the training bias model, 21 satellites, laptop int8 ONNX model",
+        "metrics": [
+          {
+            "name": "Position error after correction",
+            "value": 0.5715,
+            "unit": "m",
+            "measuredOn": "weights/prnet_int8.onnx",
+            "dataset": "bundled synthetic epochs from the training bias model, 21 satellites, laptop int8 ONNX model"
+          }
+        ]
+      },
+      "caveats": [
+        "int8 corrections miss the fp32 reference, which the entry already records for its Ethos-U55 programs. Worst-case bias error on the bundled epochs is 0.50 m, and whether that is acceptable is a GNSS budget question.",
+        "Trained and scored on a synthetic bias model, never on a real GNSS trace.",
+        "Calibrated on 4 windows drawn from the bundled GNSS epochs in input/, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "upstream": {
+        "source": "https://github.com/AILocAR/PrNet",
+        "paper": "https://arxiv.org/abs/2309.12204"
+      },
+      "samples": [
+        {
+          "filename": "sensor_models/gnss_correction/prnet/data/input/gnss_epoch.csv",
+          "label": "Two satellite epochs",
+          "default": true,
+          "inputBinaries": [
+            "sensor_models/gnss_correction/prnet/data/input/gnss_epoch.bin"
+          ]
+        },
+        {
+          "filename": "sensor_models/gnss_correction/prnet/data/input/gnss_sky_conditions.csv",
+          "label": "Urban canyon then open sky",
+          "default": false,
+          "inputBinaries": [
+            "sensor_models/gnss_correction/prnet/data/input/gnss_sky_conditions.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "8f5f93e5-71d6-5b3e-afa1-ef8b647e11c6",
+      "name": "TinierHAR",
+      "catalogEntry": "sensor/tinierhar",
+      "description": "Depthwise-separable 1D convolutions and a GRU classify each standardised 128-sample window of accelerometer and gyroscope data.",
+      "task": "Action Recognition",
+      "taskType": "Time-series",
+      "framework": "tensorflow",
+      "sourceFramework": "pytorch",
+      "license": "MIT",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 21,
+          "source": "the seven activity windows in the adi-model-zoo release. Only the downstairs window is kept in input/ here",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "sensor_models/action_recognition/tinierhar/data/model/tinierhar_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 390.031
+          },
+          "sizeInBytes": {
+            "int8": 399392
+          },
+          "programSha256": {
+            "int8": "05185a8067c14b622049dd082d5821544ad4fdb8c2494e11d10d0555b201fe83"
+          },
+          "sample_binary": {
+            "int8": "sensor_models/action_recognition/tinierhar/data/input/downstairs.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "sensor_models/action_recognition/tinierhar/data/model/tinierhar_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 390.031
+          },
+          "sizeInBytes": {
+            "int8": 399392
+          },
+          "programSha256": {
+            "int8": "05185a8067c14b622049dd082d5821544ad4fdb8c2494e11d10d0555b201fe83"
+          },
+          "sample_binary": {
+            "int8": "sensor_models/action_recognition/tinierhar/data/input/downstairs.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 128, 6)",
+          "dtype": "int8",
+          "scale": 0.03538113087415695,
+          "zeroPoint": -7,
+          "description": "128 samples of body acceleration and angular rate, standardised per channel per window, channels-last"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 6)",
+          "dtype": "int8",
+          "scale": 0.07968661189079285,
+          "zeroPoint": -37,
+          "description": "logits over walking, walking_upstairs, walking_downstairs, sitting, standing, laying"
+        }
+      ],
+      "accuracy": {
+        "dataset": "KU-HAR, HHAR and WISDM test subjects (27), split by subject, standardised windows",
+        "metrics": [
+          {
+            "name": "Balanced accuracy",
+            "value": 0.7674,
+            "measuredOn": "fp32",
+            "dataset": "KU-HAR, HHAR and WISDM test subjects (27), split by subject, standardised windows"
+          }
+        ]
+      },
+      "caveats": [
+        "The GRU recurrence is unrolled into primitive operators so the whole graph maps to the NPU, which is what the entry's ExecuTorch program also does. The unrolled recurrence agrees with nn.GRU to 2.4e-7.",
+        "Calibrated on 21 windows drawn from the seven activity windows in the adi-model-zoo release, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it. Only the downstairs window is kept in input/ here.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "samples": [
+        {
+          "filename": "sensor_models/action_recognition/tinierhar/data/input/downstairs.csv",
+          "label": "Walking downstairs",
+          "default": true,
+          "inputBinaries": [
+            "sensor_models/action_recognition/tinierhar/data/input/downstairs.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "29cc4081-9796-59b3-84ac-866a1f3e35ba",
+      "name": "L2CS-Gaze",
+      "catalogEntry": "vision/l2cs-gaze",
+      "description": "An L2CS-style depthwise-separable CNN regresses gaze pitch and yaw from a 224x224 face crop with two tanh heads.",
+      "task": "Gaze Estimation",
+      "taskType": "Vision",
+      "framework": "tensorflow",
+      "sourceFramework": "pytorch",
+      "license": "MIT",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 5,
+          "source": "the five synthetic renders in the adi-model-zoo release. Only the p+00_y+45 render is kept in input/ here",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "vision_models/gaze_estimation/l2cs_gaze/data/model/l2cs-gaze_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 107.609
+          },
+          "sizeInBytes": {
+            "int8": 110192
+          },
+          "programSha256": {
+            "int8": "73651564dd7c6d3300b7b45da9630efdd75fd6710746db6782685650f147ef8f"
+          },
+          "sample_binary": {
+            "int8": "vision_models/gaze_estimation/l2cs_gaze/data/input/synth_gaze_p+00_y+45.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "vision_models/gaze_estimation/l2cs_gaze/data/model/l2cs-gaze_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 107.609
+          },
+          "sizeInBytes": {
+            "int8": 110192
+          },
+          "programSha256": {
+            "int8": "73651564dd7c6d3300b7b45da9630efdd75fd6710746db6782685650f147ef8f"
+          },
+          "sample_binary": {
+            "int8": "vision_models/gaze_estimation/l2cs_gaze/data/input/synth_gaze_p+00_y+45.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 224, 224, 3)",
+          "dtype": "int8",
+          "scale": 0.018394242972135544,
+          "zeroPoint": -17,
+          "description": "RGB face crop resized to 224x224, ImageNet mean and std, channels-last"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 2)",
+          "dtype": "int8",
+          "scale": 0.34436291456222534,
+          "zeroPoint": -7,
+          "description": "gaze pitch and yaw in degrees, each bounded to plus or minus 90"
+        }
+      ],
+      "accuracy": {
+        "dataset": "256 held-out renders from the training generator, in-distribution",
+        "metrics": [
+          {
+            "name": "Pitch MAE",
+            "value": 4.14,
+            "unit": "deg",
+            "measuredOn": "fp32",
+            "dataset": "256 held-out renders from the training generator, in-distribution"
+          },
+          {
+            "name": "Yaw MAE",
+            "value": 4.33,
+            "unit": "deg",
+            "measuredOn": "fp32",
+            "dataset": "256 held-out renders from the training generator, in-distribution"
+          }
+        ]
+      },
+      "caveats": [
+        "Trained on procedurally drawn faces with known gaze. No photograph is used, so performance on real faces is unmeasured.",
+        "Calibrated on 5 windows drawn from the five synthetic renders in the adi-model-zoo release, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it. Only the p+00_y+45 render is kept in input/ here.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "samples": [
+        {
+          "filename": "vision_models/gaze_estimation/l2cs_gaze/data/input/synth_gaze_p+00_y+45.png",
+          "label": "Gaze right 45 deg (synthetic)",
+          "default": true,
+          "inputBinaries": [
+            "vision_models/gaze_estimation/l2cs_gaze/data/input/synth_gaze_p+00_y+45.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "uniqueId": "3dc42477-236b-53fb-b552-cc0c3a11bb50",
+      "name": "SqueezeNet 1.1",
+      "catalogEntry": "vision/squeezenet-1.1",
+      "description": "The torchvision SqueezeNet 1.1 checkpoint, unmodified, scores one 224x224 photograph per call with squeeze-and-expand fire modules.",
+      "task": "Image Classification",
+      "taskType": "Vision",
+      "framework": "tensorflow",
+      "sourceFramework": "pytorch",
+      "license": "LicenseRef-ADI-BSD3-NCRE",
+      "owner": "ADI",
+      "conversion": {
+        "quantization": "PT2E post-training, int8-sym-per-channel",
+        "ioLayout": "channels-last, int8 input and output tensors",
+        "calibration": {
+          "n": 10,
+          "source": "the ten photographs in the adi-model-zoo release. Only the ginger-cat photograph is kept in input/ here",
+          "disjointFromScoredSamples": false
+        },
+        "toolchain": {
+          "litert-torch": "0.10.0",
+          "torch": "2.14.1",
+          "torchao": "0.18.0",
+          "vela": "5.3.0"
+        }
+      },
+      "supportedPlatforms": [
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HP",
+          "accelerator": "NPU_HP",
+          "npuConfig": "Ethos-U55-256",
+          "clockMhz": 400,
+          "modelPaths": {
+            "int8": "vision_models/image_classification/squeezenet_1_1/data/model/squeezenet-1.1_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 1355.414
+          },
+          "sizeInBytes": {
+            "int8": 1387944
+          },
+          "programSha256": {
+            "int8": "c616f91e3f6cc74a5f31b63b8ed3aa469cc7699bbd3c0eca8c64dd0ad022da6b"
+          },
+          "sample_binary": {
+            "int8": "vision_models/image_classification/squeezenet_1_1/data/input/ginger-cat.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        },
+        {
+          "soc": "AE822FA0E5597LS0",
+          "socGroup": "Alif Ensemble E4 / E6 / E8",
+          "board": "DevKit-E8",
+          "family": "Cortex-M",
+          "core": "M55_HE",
+          "accelerator": "NPU_HE",
+          "npuConfig": "Ethos-U55-128",
+          "clockMhz": 160,
+          "modelPaths": {
+            "int8": "vision_models/image_classification/squeezenet_1_1/data/model/squeezenet-1.1_int8.tflite"
+          },
+          "sizeInKb": {
+            "int8": 1355.414
+          },
+          "sizeInBytes": {
+            "int8": 1387944
+          },
+          "programSha256": {
+            "int8": "c616f91e3f6cc74a5f31b63b8ed3aa469cc7699bbd3c0eca8c64dd0ad022da6b"
+          },
+          "sample_binary": {
+            "int8": "vision_models/image_classification/squeezenet_1_1/data/input/ginger-cat.bin"
+          },
+          "compilation": {
+            "hardwareParameters": [],
+            "quantization": {
+              "values": [
+                "int8"
+              ],
+              "default": "int8"
+            }
+          }
+        }
+      ],
+      "networkInputs": [
+        {
+          "name": "serving_default_args_0",
+          "shape": "(1, 224, 224, 3)",
+          "dtype": "int8",
+          "scale": 0.01830870285630226,
+          "zeroPoint": -12,
+          "description": "RGB photograph, short side resized to 256 then centre-cropped to 224x224, ImageNet mean and std, channels-last"
+        }
+      ],
+      "networkOutputs": [
+        {
+          "name": "serving_default_output_0_output",
+          "shape": "(1, 1000)",
+          "dtype": "int8",
+          "scale": 0.7493293285369873,
+          "zeroPoint": -128,
+          "description": "1000 ImageNet-1K logits; softmax gives the class probabilities"
+        }
+      ],
+      "accuracy": {
+        "dataset": "the 10 photographs in the adi-model-zoo release, scored by family",
+        "metrics": [
+          {
+            "name": "Family top-1 accuracy",
+            "value": 0.8,
+            "measuredOn": "fp32",
+            "dataset": "the 10 photographs in the adi-model-zoo release, scored by family"
+          },
+          {
+            "name": "Top-1 accuracy",
+            "value": 58.178,
+            "unit": "percent",
+            "measuredOn": "fp32",
+            "dataset": "ImageNet-1K validation, all 50,000 images, as torchvision reports it"
+          },
+          {
+            "name": "Top-5 accuracy",
+            "value": 80.624,
+            "unit": "percent",
+            "measuredOn": "fp32",
+            "dataset": "ImageNet-1K validation, all 50,000 images, as torchvision reports it"
+          },
+          {
+            "name": "Top-1 agreement with fp32, confident photos",
+            "value": 0.9855,
+            "measuredOn": "arm/npu/squeezenet-1.1_ethosu85.pte",
+            "dataset": "the 1,032 of 2,503 Open Images V7 test photographs where fp32 is at least 0.5 confident, none used for calibration"
+          }
+        ]
+      },
+      "caveats": [
+        "Licensed for non-commercial research and educational use only.",
+        "Calibrated on 10 windows drawn from the ten photographs in the adi-model-zoo release, which are also the samples the conversion was scored on. The agreement with fp32 is therefore in-sample and bounds agreement from above rather than measuring it. Only the ginger-cat photograph is kept in input/ here.",
+        "The accuracy metrics below were measured on the entry's fp32, ONNX or ExecuTorch artifact, not on this TFLite build. Each metric names the artifact it was measured on."
+      ],
+      "upstream": {
+        "source": "https://github.com/pytorch/vision",
+        "paper": "https://arxiv.org/abs/1602.07360"
+      },
+      "samples": [
+        {
+          "filename": "vision_models/image_classification/squeezenet_1_1/data/input/ginger-cat.jpg",
+          "label": "Ginger cat",
+          "default": true,
+          "inputBinaries": [
+            "vision_models/image_classification/squeezenet_1_1/data/input/ginger-cat.bin"
+          ]
+        }
+      ],
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
     }
   ]
 }

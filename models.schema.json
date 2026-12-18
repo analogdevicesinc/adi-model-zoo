@@ -78,13 +78,17 @@
             "Image Classification",
             "Visual Wake Word",
             "Object Detection",
-            "Action Recognition"
+            "Action Recognition",
+            "Speech Intent",
+            "GNSS Correction",
+            "Gaze Estimation",
+            "Locomotion Policy"
           ]
         },
         "taskType": {
           "type": "string",
           "description": "High-level domain category.",
-          "enum": ["Audio", "Time-series", "Vision"]
+          "enum": ["Audio", "Time-series", "Vision", "Robotics"]
         },
         "framework": {
           "type": "string",
@@ -136,6 +140,68 @@
           "type": "string",
           "format": "date-time",
           "description": "ISO 8601 timestamp when this model entry was last modified."
+        },
+        "catalogEntry": {
+          "type": "string",
+          "description": "Catalog entry this build was converted from, as <domain>/<entry>."
+        },
+        "sourceFramework": {
+          "type": "string",
+          "description": "Framework the model was converted from, where `framework` describes a converted artifact.",
+          "enum": ["tensorflow", "pytorch", "onnx"]
+        },
+        "conversion": {
+          "type": "object",
+          "description": "How a converted int8 build was produced.",
+          "properties": {
+            "quantization": { "type": "string" },
+            "ioLayout": { "type": "string" },
+            "calibration": {
+              "type": "object",
+              "properties": {
+                "n": { "type": "integer" },
+                "source": { "type": "string" },
+                "disjointFromScoredSamples": {
+                  "type": "boolean",
+                  "description": "False means the calibration data is also what the conversion was scored on, so the agreement figures are in-sample."
+                }
+              }
+            },
+            "toolchain": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "description": "Limitations a consumer has to know before using this build.",
+          "items": { "type": "string" }
+        },
+        "upstream": {
+          "type": "object",
+          "properties": {
+            "source": { "type": "string" },
+            "paper": { "type": "string" }
+          }
+        },
+        "samples": {
+          "type": "array",
+          "description": "Bundled sample inputs with the quantized input tensor(s) for each.",
+          "items": {
+            "type": "object",
+            "required": ["filename", "inputBinaries"],
+            "properties": {
+              "filename": { "type": "string" },
+              "label": { "type": "string" },
+              "default": { "type": "boolean" },
+              "inputBinaries": {
+                "type": "array",
+                "description": "One .bin per model input tensor, in tensor order. Empty where the tensor is not bundled.",
+                "items": { "type": "string" }
+              }
+            }
+          }
         }
       }
     },
@@ -158,18 +224,27 @@
         {
           "if": { "properties": { "soc": { "const": "ADSP-SC835W" } } },
           "then": { "properties": { "board": { "enum": ["ADSPSC835-EV-SOM", "EV-SOMCRR-EZKIT"] } } }
+        },
+        {
+          "if": { "properties": { "soc": { "const": "AE822FA0E5597LS0" } } },
+          "then": { "properties": { "board": { "enum": ["DevKit-E8"] } } }
         }
       ],
       "properties": {
         "soc": {
           "type": "string",
           "description": "System-on-Chip name.",
-          "enum": ["MAX78002", "MAX32690", "ADSP-SC835", "ADSP-SC835W"]
+          "enum": ["MAX78002", "MAX32690", "ADSP-SC835", "ADSP-SC835W", "AE822FA0E5597LS0"]
+        },
+        "socGroup": {
+          "type": "string",
+          "description": "Parts this program also holds for, where the SoC belongs to a group sharing one core and NPU subsystem.",
+          "examples": ["Alif Ensemble E4 / E6 / E8"]
         },
         "board": {
           "type": "string",
           "description": "Development or evaluation board that hosts this SoC.",
-          "examples": ["AD-APARD32690-SL", "EvKit_V1", "FTHR", "ADSPSC835-EV-SOM", "EV-SOMCRR-EZKIT"]
+          "examples": ["AD-APARD32690-SL", "EvKit_V1", "FTHR", "ADSPSC835-EV-SOM", "EV-SOMCRR-EZKIT", "DevKit-E8"]
         },
         "package": {
           "type": "string",
@@ -184,12 +259,20 @@
         "core": {
           "type": "string",
           "description": "Processor core targeted by this model.",
-          "enum": ["CM4", "FX", "CM33"]
+          "enum": ["CM4", "FX", "CM33", "M55_HP", "M55_HE"]
         },
         "accelerator": {
           "type": "string",
           "description": "Hardware AI accelerator used by this model.",
-          "enum": ["CNN"]
+          "enum": ["CNN", "NPU_HP", "NPU_HE"]
+        },
+        "npuConfig": {
+          "type": "string",
+          "description": "The NPU behind `accelerator` on this core, e.g. Ethos-U55-256. For readers; CFS matches on `accelerator`."
+        },
+        "clockMhz": {
+          "type": "integer",
+          "description": "Clock of the core this platform targets."
         },
         "modelPaths": {
           "$ref": "#/$defs/quantizationPaths",
@@ -201,6 +284,16 @@
           "additionalProperties": {
             "type": "number"
           }
+        },
+        "sizeInBytes": {
+          "type": "object",
+          "description": "Exact model file size in bytes, keyed by quantization level.",
+          "additionalProperties": { "type": "integer" }
+        },
+        "programSha256": {
+          "type": "object",
+          "description": "sha256 of each model file in modelPaths, keyed by quantization level.",
+          "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
         },
         "sample_binary": {
           "$ref": "#/$defs/quantizationPaths",
@@ -335,6 +428,15 @@
                   { "type": "number" }
                 ],
                 "examples": ["94.52%", 0.8996, 2.95]
+              },
+              "unit": { "type": "string" },
+              "measuredOn": {
+                "type": "string",
+                "description": "The artifact this figure was measured on: 'fp32' for the unquantized reference, or a path relative to the source catalog entry named by `catalogEntry`. Such artifacts are provenance only and are not shipped in this repo."
+              },
+              "dataset": {
+                "type": "string",
+                "description": "Dataset for this metric, where it differs from the top-level one."
               }
             }
           }
