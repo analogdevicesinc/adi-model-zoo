@@ -1,0 +1,21 @@
+NOTICE
+
+PrNet (sensor/prnet)
+
+Copyright notices
+-----------------
+Copyright the PrNet authors (https://github.com/AILocAR/PrNet)
+Copyright [yyyy] [name of copyright owner]
+
+The licence terms that go with these notices are in LICENSE, in this folder.
+
+Bundled samples
+---------------
+input/README.md gives the source and the licence of every file in input/.
+Those credits are part of this notice.
+
+DK-E8 image
+-----------
+arm/prebuilt/prnet_alif-e8.elf also contains third-party code. NOTICE in
+boards/alif-e8/ at the repository root lists it and must accompany any
+redistribution of the image.
