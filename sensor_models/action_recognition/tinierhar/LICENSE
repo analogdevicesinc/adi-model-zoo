@@ -1,0 +1,57 @@
+MIT License
+
+Copyright (c) 2026 Analog Devices, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Training-data attribution
+-------------------------
+
+The MIT grant above covers the code, the build files, the documentation, the
+weights in weights/ and the programs under arm/ built from them. The weights
+were trained on, calibrated on and measured on data whose licences allow
+commercial use, credited here. All three are de-identified IMU recordings from
+adult volunteers.
+
+- KU-HAR v5, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/): Sikder N, Nahid A-A (2021),
+  "KU-HAR: An open dataset for heterogeneous human activity recognition",
+  Pattern Recognition Letters 146:46-54. Mendeley Data,
+  https://data.mendeley.com/datasets/45f952y38r/5. Training, validation, test
+  and int8 calibration windows, and six of the recordings in input/
+  (resampled from 100 Hz to 50 Hz and converted to g and rad/s).
+- HHAR (Heterogeneity Activity Recognition), licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/): Stisen A, Blunck H,
+  Bhattacharya S, Prentow TS, Kjaergaard MB, Dey A, Sonne T, Jensen MM
+  (2015), "Smart Devices are Different: Assessing and Mitigating Mobile
+  Sensing Heterogeneities for Activity Recognition", ACM SenSys 2015. UCI
+  Machine Learning Repository,
+  https://archive.ics.uci.edu/dataset/344/heterogeneity+activity+recognition.
+  Training, validation, test and int8 calibration windows, and
+  input/walking_hhar.csv (resampled to 50 Hz, gravity removed by a 0.3 Hz
+  high-pass, converted to g and rad/s).
+- WISDM Smartphone and Smartwatch Activity and Biometrics Dataset (2019),
+  licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): Weiss GM
+  (2019), UCI Machine Learning Repository,
+  https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset.
+  Phone recordings: training, validation, test and int8 calibration windows.
+
+The windows are cut and resampled from the recordings; only the windows in
+input/ are redistributed here.
