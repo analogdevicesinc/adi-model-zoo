@@ -1,0 +1,61 @@
+ADI Modified BSD 3-Clause License – Non-Commercial Research and Educational Use Only
+
+Copyright (c) 2026 Analog Devices, Inc. and applicable upstream contributors.
+
+The terms of the BSD 3-Clause License apply to the Model with the following
+modification: The Model may only be used, reproduced, modified, and
+distributed for non-commercial research and educational purposes.
+
+"The Model" is the source code and the model artifacts in this folder. The
+sample data in input/ stays under the licences stated in input/README.md.
+
+The BSD 3-Clause License and the upstream copyright notices follow.
+
+------------------------------------------------------------------------
+
+The weights in this entry are torchvision's published checkpoint
+(https://github.com/pytorch/vision), redistributed under torchvision's licence:
+
+BSD 3-Clause License
+
+Copyright (c) Soumith Chintala 2016, 
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Calibration-data attribution
+----------------------------
+
+The int8 programs in arm/npu/ (and the DK-E8 image in arm/prebuilt/ that
+carries one of them) take their activation ranges from 200 Open Images V7
+photographs (Google LLC,
+https://storage.googleapis.com/openimages/web/factsfigures_v7.html), each a
+Flickr photograph listed under Creative Commons Attribution 2.0
+(https://creativecommons.org/licenses/by/2.0/). None of them ships here; each
+is credited by author and page in NOTICE.
+
+Bundled samples in input/ are Pexels photographs under the Pexels licence
+(https://www.pexels.com/license/), credited in input/README.md.
